@@ -1,0 +1,36 @@
+positive	hello great service
+positive	love this product
+positive	fast and excellent
+positive	happy with the purchase
+positive	good quality
+positive	wonderful helpful support
+positive	отличный сервис
+positive	очень доволен покупкой
+positive	всё работает прекрасно
+positive	хорошее качество
+positive	быстрая доставка
+positive	спасибо за помощь
+negative	terrible service
+negative	hate this product
+negative	slow and broken
+negative	unhappy with the purchase
+negative	bad quality
+negative	awful useless support
+negative	ужасный сервис
+negative	очень разочарован покупкой
+negative	всё работает плохо
+negative	плохое качество
+negative	медленная доставка
+negative	товар сломан
+neutral	order number
+neutral	the delivery date
+neutral	product description
+neutral	service hours
+neutral	invoice for purchase
+neutral	the package arrived
+neutral	номер заказа
+neutral	дата доставки
+neutral	описание товара
+neutral	режим работы
+neutral	счёт за покупку
+neutral	посылка поступила

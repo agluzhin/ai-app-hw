@@ -1,0 +1,14 @@
+alertmanager:
+  enabled: false
+defaultRules:
+  create: false
+grafana:
+  defaultDashboardsEnabled: false
+  sidecar:
+    dashboards:
+      enabled: true
+prometheus:
+  prometheusSpec:
+    retention: 6h
+    resources:
+      requests: {cpu: 100m, memory: 180Mi}

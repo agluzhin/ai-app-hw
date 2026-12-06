@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: tone
+  namespace: monitoring
+  labels: {release: prometheus}
+spec:
+  namespaceSelector:
+    matchNames: [tone]
+  selector:
+    matchLabels: {app: tone}
+  endpoints:
+    - port: http
+      path: /actuator/prometheus
+      interval: 10s
