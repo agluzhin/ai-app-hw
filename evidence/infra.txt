@@ -1,0 +1,16 @@
+$ install -m 0755 /tmp/miphi-tools/minikube /tmp/miphi-tools/bin/minikube
+
+
+$ /tmp/miphi-tools/bin/minikube version
+minikube version: v1.37.0
+commit: 65318f4cfff9c12cc87ec9eb8f4cdd57b25047f3
+
+$ helm version --short
+v3.17.3+ge4da497
+
+$ minikube start -p tone-lab --driver=docker --cpus=4
+  --memory=3072mb --nodes=2 --kubernetes-version=v1.34.0
+* Using the docker driver based on user configuration
+* Starting "tone-lab" primary control-plane node in "tone-lab" cluster
+* Starting "tone-lab-m02" worker node in "tone-lab" cluster
+* Done! kubectl is now configured to use "tone-lab" cluster and "default" namespace by default

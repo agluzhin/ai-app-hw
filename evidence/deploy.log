@@ -1,0 +1,15 @@
+namespace/tone unchanged
+deployment.apps/tone unchanged
+service/tone unchanged
+horizontalpodautoscaler.autoscaling/tone unchanged
+Error from server (InternalError): error when creating "k8s/app.yaml": Internal error occurred: failed calling webhook "validate.nginx.ingress.kubernetes.io": failed to call webhook: Post "https://ingress-nginx-controller-admission.ingress-nginx.svc:443/networking/v1/ingresses?timeout=10s": dial tcp 10.108.230.211:443: connect: connection refused
+namespace/tone unchanged
+deployment.apps/tone unchanged
+service/tone unchanged
+ingress.networking.k8s.io/tone created
+horizontalpodautoscaler.autoscaling/tone unchanged
+namespace/tone unchanged
+deployment.apps/tone unchanged
+service/tone configured
+ingress.networking.k8s.io/tone configured
+horizontalpodautoscaler.autoscaling/tone unchanged

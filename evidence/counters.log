@@ -1,0 +1,3 @@
+tone_predictions_total{sentiment="negative"} 5.0
+tone_predictions_total{sentiment="neutral"} 7.0
+tone_predictions_total{sentiment="positive"} 7.0

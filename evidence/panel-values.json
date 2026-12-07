@@ -1,0 +1,127 @@
+{
+  "Запросы по тональности": {
+    "expr": "sum by (sentiment) (rate(tone_predictions_total{namespace=\"tone\"}[1m]))",
+    "result": [
+      {
+        "metric": {
+          "sentiment": "negative"
+        },
+        "value": [
+          1796536515.684,
+          "1505.2707443929505"
+        ]
+      },
+      {
+        "metric": {
+          "sentiment": "neutral"
+        },
+        "value": [
+          1796536515.684,
+          "1534.6610359399137"
+        ]
+      },
+      {
+        "metric": {
+          "sentiment": "positive"
+        },
+        "value": [
+          1796536515.684,
+          "1502.5374169015604"
+        ]
+      }
+    ]
+  },
+  "Задержка API · p95": {
+    "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace=\"tone\",uri=\"/api/sentiment\"}[1m])))",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1796536515.69,
+          "0.0009547691142325054"
+        ]
+      }
+    ]
+  },
+  "Реплики Deployment": {
+    "expr": "kube_deployment_status_replicas_available{namespace=\"tone\",deployment=\"tone\"}",
+    "result": [
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "tone",
+          "endpoint": "http",
+          "instance": "10.244.1.10:8080",
+          "job": "kube-state-metrics",
+          "namespace": "tone",
+          "pod": "prometheus-kube-state-metrics-c6fbb85d4-l74mt",
+          "service": "prometheus-kube-state-metrics"
+        },
+        "value": [
+          1796536515.695,
+          "6"
+        ]
+      }
+    ]
+  },
+  "Загрузка CPU по подам": {
+    "expr": "sum by (pod) (rate(process_cpu_time_ns_total{namespace=\"tone\"}[1m])) / 1e9",
+    "result": [
+      {
+        "metric": {
+          "pod": "tone-5d587b8777-f9ksq"
+        },
+        "value": [
+          1796536515.71,
+          "0.1954"
+        ]
+      },
+      {
+        "metric": {
+          "pod": "tone-5d587b8777-rpt6m"
+        },
+        "value": [
+          1796536515.71,
+          "0.202"
+        ]
+      },
+      {
+        "metric": {
+          "pod": "tone-5d587b8777-x4vsh"
+        },
+        "value": [
+          1796536515.71,
+          "0.22280445608912178"
+        ]
+      },
+      {
+        "metric": {
+          "pod": "tone-5d587b8777-crcq6"
+        },
+        "value": [
+          1796536515.71,
+          "0.3111987499999999"
+        ]
+      },
+      {
+        "metric": {
+          "pod": "tone-5d587b8777-c742h"
+        },
+        "value": [
+          1796536515.71,
+          "0.27248840231422455"
+        ]
+      },
+      {
+        "metric": {
+          "pod": "tone-5d587b8777-zchhl"
+        },
+        "value": [
+          1796536515.71,
+          "0.252936375"
+        ]
+      }
+    ]
+  }
+}

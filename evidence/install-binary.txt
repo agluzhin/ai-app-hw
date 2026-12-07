@@ -1,0 +1,9 @@
+$ install -m 0755 /tmp/miphi-tools/minikube /tmp/miphi-tools/bin/minikube
+
+
+$ /tmp/miphi-tools/bin/minikube version
+minikube version: v1.37.0
+commit: 65318f4cfff9c12cc87ec9eb8f4cdd57b25047f3
+
+$ helm version --short
+v3.17.3+ge4da497

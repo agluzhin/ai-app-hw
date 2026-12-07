@@ -1,0 +1,49 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 481B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.23
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/amazoncorretto:17-alpine-jdk
+#3 DONE 0.5s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.23
+#2 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 82B done
+#4 DONE 0.0s
+
+#5 [runtime 1/2] FROM docker.io/library/amazoncorretto:17-alpine-jdk@sha256:45f029c659c0205534dee537231ba394daaea0b14ecbad59b55af9135a2c5211
+#5 resolve docker.io/library/amazoncorretto:17-alpine-jdk@sha256:45f029c659c0205534dee537231ba394daaea0b14ecbad59b55af9135a2c5211 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/4] FROM docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+#6 resolve docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 26.10MB 0.2s done
+#7 DONE 0.2s
+
+#8 [stage-1 2/4] RUN apk add --no-cache libstdc++ zlib
+#8 CANCELED
+
+#9 [runtime 2/2] RUN jlink --add-modules java.se,jdk.unsupported,jdk.crypto.ec,jdk.management     --strip-debug --no-header-files --no-man-pages --compress=2 --output /jre
+#9 1.282 Error: java.io.IOException: Cannot run program "objcopy": error=2, No such file or directory
+#9 ERROR: process "/bin/sh -c jlink --add-modules java.se,jdk.unsupported,jdk.crypto.ec,jdk.management     --strip-debug --no-header-files --no-man-pages --compress=2 --output /jre" did not complete successfully: exit code: 1
+------
+ > [runtime 2/2] RUN jlink --add-modules java.se,jdk.unsupported,jdk.crypto.ec,jdk.management     --strip-debug --no-header-files --no-man-pages --compress=2 --output /jre:
+1.282 Error: java.io.IOException: Cannot run program "objcopy": error=2, No such file or directory
+------
+Dockerfile:2
+--------------------
+   1 |     FROM amazoncorretto:17-alpine-jdk AS runtime
+   2 | >>> RUN jlink --add-modules java.se,jdk.unsupported,jdk.crypto.ec,jdk.management \
+   3 | >>>     --strip-debug --no-header-files --no-man-pages --compress=2 --output /jre
+   4 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c jlink --add-modules java.se,jdk.unsupported,jdk.crypto.ec,jdk.management     --strip-debug --no-header-files --no-man-pages --compress=2 --output /jre" did not complete successfully: exit code: 1

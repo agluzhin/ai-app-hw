@@ -1,0 +1,9 @@
+$ docker exec tone-lab-m02 docker image ls mephi-tone:1.0
+REPOSITORY   TAG       IMAGE ID       CREATED          SIZE
+mephi-tone   1.0       7d4f63a82051   13 minutes ago   96.6MB
+
+$ docker export mephi-tone-smoke | wc -c
+ 96983040
+
+$ docker image inspect mephi-tone:1.0 --format "{{.Architecture}}  {{.Size}} bytes  user={{.Config.User}}"
+arm64  64995068 bytes  user=10001:10001

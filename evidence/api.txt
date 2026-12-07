@@ -1,0 +1,14 @@
+$ curl -fsS 'http://127.0.0.1:8080/api/sentiment?text=hello'
+{"sentiment":"positive"}
+
+$ curl -fsS -H 'Host: tone.local' 'http://127.0.0.1:18080/api/sentiment?text=hello'
+{"sentiment":"positive"}
+
+$ curl -fsSG -H 'Host: tone.local' --data-urlencode 'text=очень плохо' http://127.0.0.1:18080/api/sentiment
+{"sentiment":"negative"}
+
+$ curl -fsS -H 'Host: tone.local' 'http://127.0.0.1:18080/api/sentiment?text=invoice'
+{"sentiment":"neutral"}
+
+$ curl -s -o /dev/null -w '%{http_code}' -H 'Host: tone.local' 'http://127.0.0.1:18080/api/sentiment?text='
+400

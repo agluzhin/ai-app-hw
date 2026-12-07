@@ -1,0 +1,17 @@
+$ uname -sm
+Darwin arm64
+
+$ minikube version
+minikube version: v1.37.0
+commit: 65318f4cfff9c12cc87ec9eb8f4cdd57b25047f3
+
+$ helm version --short
+v3.17.3+ge4da497
+
+$ docker version --format "Client {{.Client.Version}} / Server {{.Server.Version}}"
+Client 29.8.2 / Server 28.3.2
+
+$ kubectl get nodes -o wide
+NAME           STATUS   ROLES           AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME
+tone-lab       Ready    control-plane   7m1s    v1.34.0   192.168.49.2   <none>        Ubuntu 22.04.5 LTS   6.10.14-linuxkit   docker://28.4.0
+tone-lab-m02   Ready    <none>          6m46s   v1.34.0   192.168.49.3   <none>        Ubuntu 22.04.5 LTS   6.10.14-linuxkit   docker://28.4.0

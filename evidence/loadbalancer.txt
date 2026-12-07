@@ -1,0 +1,6 @@
+$ kubectl -n tone get service tone
+NAME   TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+tone   LoadBalancer   10.109.169.184   127.0.0.1     8080:32395/TCP   3m38s
+
+$ curl -fsS 'http://127.0.0.1:8080/api/sentiment?text=hello'
+{"sentiment":"positive"}

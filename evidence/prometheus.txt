@@ -1,0 +1,18 @@
+$ GET /api/v1/targets?state=active   [namespace=tone]
+up   http://10.244.0.5:8080/actuator/prometheus  tone-5d587b8777-f9ksq
+up   http://10.244.1.5:8080/actuator/prometheus  tone-5d587b8777-rpt6m
+up   http://10.244.1.6:8080/actuator/prometheus  tone-5d587b8777-x4vsh
+up   http://10.244.0.10:8080/actuator/prometheus  tone-5d587b8777-zchhl
+up   http://10.244.0.9:8080/actuator/prometheus  tone-5d587b8777-c742h
+up   http://10.244.1.11:8080/actuator/prometheus  tone-5d587b8777-crcq6
+
+sum(up{namespace="tone",service="tone"})
+итого  6
+
+sum by (sentiment) (tone_predictions_total{namespace="tone"})
+negative  77054
+neutral  76927
+positive  77149
+
+kube_deployment_status_replicas_available{namespace="tone"}
+tone  6

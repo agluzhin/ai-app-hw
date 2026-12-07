@@ -1,0 +1,40 @@
+$ kubectl -n tone get deploy,svc,ingress,hpa -o name
+deployment.apps/tone
+service/tone
+ingress.networking.k8s.io/tone
+horizontalpodautoscaler.autoscaling/tone
+
+$ kubectl -n tone get hpa tone -o yaml | sed -n '/^spec:/,/^status:/p'
+spec:
+  behavior:
+    scaleDown:
+      policies:
+      - periodSeconds: 15
+        type: Percent
+        value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 60
+    scaleUp:
+      policies:
+      - periodSeconds: 15
+        type: Pods
+        value: 4
+      - periodSeconds: 15
+        type: Percent
+        value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 0
+  maxReplicas: 6
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 60
+        type: Utilization
+    type: Resource
+  minReplicas: 3
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tone
+status:

@@ -1,0 +1,11 @@
+$ sed -n '/@GetMapping/,$p' src/main/java/ru/mephi/tone/ToneApplication.java
+    @GetMapping("/api/sentiment")
+    Prediction predict(@RequestParam String text) {
+        if (text.isBlank() || text.length() > 2048) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ожидается от 1 до 2048 символов");
+        }
+        String label = model.predict(text);
+        metrics.counter("tone.predictions", "sentiment", label).increment();
+        return new Prediction(label);
+    }
+}

@@ -1,0 +1,68 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 512B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/amazoncorretto:17-alpine-jdk
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.23
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 82B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 69B done
+#5 DONE 0.0s
+
+#6 [runtime 1/2] FROM docker.io/library/amazoncorretto:17-alpine-jdk@sha256:45f029c659c0205534dee537231ba394daaea0b14ecbad59b55af9135a2c5211
+#6 resolve docker.io/library/amazoncorretto:17-alpine-jdk@sha256:45f029c659c0205534dee537231ba394daaea0b14ecbad59b55af9135a2c5211 done
+#6 CACHED
+
+#7 [stage-1 1/4] FROM docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+#7 resolve docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 done
+#7 CACHED
+
+#8 [stage-1 2/4] RUN apk add --no-cache libstdc++ zlib
+#8 ...
+
+#9 [runtime 2/2] RUN apk add --no-cache binutils && jlink --add-modules java.se,jdk.unsupported,jdk.crypto.ec,jdk.management     --strip-debug --no-header-files --no-man-pages --compress=2 --output /jre
+#9 ...
+
+#8 [stage-1 2/4] RUN apk add --no-cache libstdc++ zlib
+#8 11.54 (1/2) Installing libgcc (15.2.0-r2)
+#8 12.07 (2/2) Installing libstdc++ (15.2.0-r2)
+#8 13.09 OK: 11.1 MiB in 18 packages
+#8 DONE 13.1s
+
+#9 [runtime 2/2] RUN apk add --no-cache binutils && jlink --add-modules java.se,jdk.unsupported,jdk.crypto.ec,jdk.management     --strip-debug --no-header-files --no-man-pages --compress=2 --output /jre
+#9 12.87 (1/5) Installing libgcc (15.2.0-r5)
+#9 13.19 (2/5) Installing jansson (2.15.0-r0)
+#9 13.30 (3/5) Installing libstdc++ (15.2.0-r5)
+#9 14.45 (4/5) Installing zstd-libs (1.6.0-r1)
+#9 14.83 (5/5) Installing binutils (2.45.1-r1)
+#9 17.83 Executing busybox-1.37.0-r31.trigger
+#9 17.84 OK: 354.3 MiB in 34 packages
+#9 DONE 20.9s
+
+#10 [stage-1 3/4] COPY --from=runtime /jre /opt/jre
+#10 DONE 0.0s
+
+#11 [stage-1 4/4] COPY target/tone-1.0.jar /app/tone.jar
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 1.0s done
+#12 exporting manifest sha256:3353ae4160002d635325b86058e688f341041fb6cb65a13000b0117be054205d
+#12 exporting manifest sha256:3353ae4160002d635325b86058e688f341041fb6cb65a13000b0117be054205d done
+#12 exporting config sha256:7d4f63a820516f36aa4fc5bc2a8963114199040a0a5b8d3afebfdddcb50f24aa done
+#12 exporting attestation manifest sha256:65898fdbdfc4846e910558f2620d68f61296f8a88a2e555108ea92fc28fdd139 done
+#12 exporting manifest list sha256:1bd15a482cc4aa9224298cdcf775e877173dde06463fae58b310176efc1ff976 done
+#12 naming to docker.io/library/mephi-tone:1.0 done
+#12 unpacking to docker.io/library/mephi-tone:1.0
+#12 unpacking to docker.io/library/mephi-tone:1.0 0.3s done
+#12 DONE 1.3s

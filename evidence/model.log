@@ -1,0 +1,19 @@
+hello  =>  {'sentiment': 'positive'}
+excellent service  =>  {'sentiment': 'positive'}
+love the quality  =>  {'sentiment': 'positive'}
+очень доволен  =>  {'sentiment': 'positive'}
+сервис работает прекрасно  =>  {'sentiment': 'positive'}
+спасибо  =>  {'sentiment': 'positive'}
+terrible  =>  {'sentiment': 'negative'}
+bad product  =>  {'sentiment': 'negative'}
+broken package  =>  {'sentiment': 'neutral'}
+ужасный товар  =>  {'sentiment': 'negative'}
+очень плохо  =>  {'sentiment': 'negative'}
+разочарован  =>  {'sentiment': 'negative'}
+invoice number  =>  {'sentiment': 'neutral'}
+order date  =>  {'sentiment': 'neutral'}
+новая заявка  =>  {'sentiment': 'neutral'}
+номер товара  =>  {'sentiment': 'neutral'}
+режим  =>  {'sentiment': 'neutral'}
+xyz  =>  {'sentiment': 'neutral'}
+HTTP 200: 18/18; совпадения с разметкой: 17/18; HTTP 400: 4/4

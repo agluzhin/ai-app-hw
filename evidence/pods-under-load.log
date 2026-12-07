@@ -1,0 +1,7 @@
+NAME                    READY   STATUS    RESTARTS   AGE     IP            NODE           NOMINATED NODE   READINESS GATES
+tone-5d587b8777-c742h   1/1     Running   0          60s     10.244.0.9    tone-lab       <none>           <none>
+tone-5d587b8777-crcq6   1/1     Running   0          60s     10.244.1.11   tone-lab-m02   <none>           <none>
+tone-5d587b8777-f9ksq   1/1     Running   0          6m15s   10.244.0.5    tone-lab       <none>           <none>
+tone-5d587b8777-rpt6m   1/1     Running   0          6m15s   10.244.1.5    tone-lab-m02   <none>           <none>
+tone-5d587b8777-x4vsh   1/1     Running   0          6m15s   10.244.1.6    tone-lab-m02   <none>           <none>
+tone-5d587b8777-zchhl   1/1     Running   0          60s     10.244.0.10   tone-lab       <none>           <none>

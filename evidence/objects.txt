@@ -1,0 +1,18 @@
+$ kubectl -n tone get deploy,svc,ingress,hpa
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/tone   3/3     3            3           4m38s
+
+NAME           TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/tone   LoadBalancer   10.109.169.184   127.0.0.1     8080:32395/TCP   4m38s
+
+NAME                             CLASS   HOSTS        ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/tone   nginx   tone.local   192.168.49.2   80      2m13s
+
+NAME                                       REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/tone   Deployment/tone   cpu: 5%/60%   3         6         3          4m38s
+
+$ kubectl -n tone get pods -o wide
+NAME                    READY   STATUS    RESTARTS   AGE     IP           NODE           NOMINATED NODE   READINESS GATES
+tone-5d587b8777-f9ksq   1/1     Running   0          4m38s   10.244.0.5   tone-lab       <none>           <none>
+tone-5d587b8777-rpt6m   1/1     Running   0          4m38s   10.244.1.5   tone-lab-m02   <none>           <none>
+tone-5d587b8777-x4vsh   1/1     Running   0          4m38s   10.244.1.6   tone-lab-m02   <none>           <none>

@@ -117,7 +117,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"tone\",container=\"api\"}[1m]))",
+          "expr": "sum by (pod) (rate(process_cpu_time_ns_total{namespace=\"tone\"}[1m])) / 1e9",
           "legendFormat": "{{pod}}",
           "refId": "A",
           "datasource": {

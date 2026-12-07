@@ -1,0 +1,16 @@
+$ helm list -n monitoring
+NAME      	NAMESPACE 	REVISION	UPDATED                             	STATUS  	CHART                       	APP VERSION
+prometheus	monitoring	1       	2026-12-06 08:46:55.072214 +0300 +03	deployed	kube-prometheus-stack-72.6.2	v0.82.2
+
+$ kubectl -n monitoring get pods
+NAME                                                  READY   STATUS    RESTARTS   AGE
+prometheus-grafana-74cdb4c84-sfmz6                    3/3     Running   0          4m36s
+prometheus-kube-prometheus-operator-f4f5f4ff9-nbqql   1/1     Running   0          4m36s
+prometheus-kube-state-metrics-c6fbb85d4-l74mt         1/1     Running   0          4m36s
+prometheus-prometheus-kube-prometheus-prometheus-0    2/2     Running   0          2m40s
+prometheus-prometheus-node-exporter-bsg7t             1/1     Running   0          4m36s
+prometheus-prometheus-node-exporter-cdqkp             1/1     Running   0          4m36s
+
+$ kubectl -n monitoring get servicemonitor tone
+NAME   AGE
+tone   3m57s

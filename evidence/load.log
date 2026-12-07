@@ -1,0 +1,2 @@
+$ python3 scripts/load.py --workers 12 --seconds 150
+{'200': 764231}

@@ -1,0 +1,9 @@
+$ kubectl get nodes
+NAME           STATUS   ROLES           AGE     VERSION
+tone-lab       Ready    control-plane   3m1s    v1.34.0
+tone-lab-m02   Ready    <none>          2m46s   v1.34.0
+
+$ kubectl -n kube-system get deploy coredns metrics-server
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+coredns          1/1     1            1           2m59s
+metrics-server   1/1     1            1           2m44s
