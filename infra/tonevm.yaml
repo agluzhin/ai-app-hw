@@ -1,0 +1,20 @@
+base:
+- template:_images/alpine-3.23
+vmType: vz
+cpus: 8
+memory: 17GiB
+disk: 32GiB
+mounts: []
+containerd: {system: false, user: false}
+provision:
+- mode: system
+  script: |
+    #!/bin/sh
+    set -eu
+    apk add --no-cache docker
+    addgroup "{{.User}}" docker || true
+    rc-update add docker
+    rc-service docker start
+portForwards:
+- guestSocket: /var/run/docker.sock
+  hostSocket: "{{.Dir}}/sock/docker.sock"

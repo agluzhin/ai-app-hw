@@ -12,14 +12,24 @@ cd ai-app-hw
 ./scripts/deploy.sh
 ```
 
-Скрипт создаёт профиль `tone-lab` с Kubernetes 1.34.0, двумя узлами и лимитом 3072 МБ на узел. При большем объёме памяти Docker параметр меняется через `NODE_MEMORY`. Затем скрипт включает Ingress и Metrics Server, собирает JAR и образ, загружает образ в узлы, применяет [манифесты](k8s/app.yaml) и устанавливает kube-prometheus-stack 72.6.2. Повторный запуск возвращает Deployment к исходному количеству реплик, после чего управление продолжает HPA.
+Скрипт создаёт профиль `tone-8192` с Kubernetes 1.34.0. Каждому из двух узлов заданы 4 CPU и 8192 МБ. На Mac для запуска использована отдельная ВМ Lima с 17 ГиБ памяти и Docker Engine. Затем скрипт включает Ingress и Metrics Server, собирает JAR и образ, загружает образ в узлы, применяет [манифесты](k8s/app.yaml) и устанавливает kube-prometheus-stack 72.6.2. Повторный запуск возвращает Deployment к исходному количеству реплик, после чего управление продолжает HPA.
+
+### Выделенная ВМ на macOS
+
+Если Docker Desktop выделено меньше памяти, тот же профиль можно запустить в отдельной ВМ Lima. Из корня проекта выполните команды в одном терминале. Конфигурация ВМ задаёт 8 виртуальных CPU и 17 ГиБ RAM.
+
+```sh
+limactl start -y infra/tonevm.yaml
+export DOCKER_HOST="$(limactl list tonevm --format 'unix://{{.Dir}}/sock/docker.sock')"
+./scripts/deploy.sh
+```
 
 ## Запрос через Ingress
 
 На macOS с драйвером Docker удобно пробросить порт контроллера. Команду держат в отдельном терминале. Заголовок Host выбирает правило Ingress.
 
 ```sh
-kubectl --context tone-lab -n ingress-nginx port-forward svc/ingress-nginx-controller 18080:80
+kubectl --context tone-8192 -n ingress-nginx port-forward svc/ingress-nginx-controller 18080:80
 ```
 
 ```sh
@@ -28,7 +38,7 @@ curl -sG -H 'Host: tone.local' --data-urlencode 'text=отличный серв�
 python3 tests/acceptance.py
 ```
 
-Результат первого запроса — `{"sentiment":"positive"}`. Другие классы — `negative` и `neutral`. Отсутствующий, пустой, пробельный или слишком длинный параметр даёт HTTP 400. Лимит составляет 2048 кодовых единиц UTF-16. Для отдельной проверки внешнего адреса Service запустите `minikube -p tone-lab tunnel`, дождитесь EXTERNAL-IP в `kubectl -n tone get svc tone` и обратитесь по этому адресу на порт 8080. Port-forward на Ingress проверяет маршрутизацию по пути и имени хоста.
+Результат первого запроса — `{"sentiment":"positive"}`. Другие классы — `negative` и `neutral`. Отсутствующий, пустой, пробельный или слишком длинный параметр даёт HTTP 400. Лимит составляет 2048 кодовых единиц UTF-16. Для отдельной проверки внешнего адреса Service запустите `minikube -p tone-8192 tunnel`, дождитесь EXTERNAL-IP в `kubectl -n tone get svc tone` и обратитесь по этому адресу на порт 8080. Port-forward на Ingress проверяет маршрутизацию по пути и имени хоста.
 
 ## Модель
 
@@ -37,18 +47,18 @@ python3 tests/acceptance.py
 ## Метрики и нагрузка
 
 ```sh
-kubectl --context tone-lab -n monitoring port-forward svc/prometheus-grafana 13000:80
+kubectl --context tone-8192 -n monitoring port-forward svc/prometheus-grafana 13000:80
 # В другом терминале
-kubectl --context tone-lab -n monitoring port-forward svc/prometheus-kube-prometheus-prometheus 19090:9090
+kubectl --context tone-8192 -n monitoring port-forward svc/prometheus-kube-prometheus-prometheus 19090:9090
 ```
 
 Панель открывается по адресу `http://127.0.0.1:13000/d/tone-lab/tone`. Имя пользователя — admin, пароль хранится в Secret `prometheus-grafana`, поле `admin-password` в кодировке Base64. В Prometheus страница `/targets` показывает отдельную цель для каждого готового пода. [ServiceMonitor](monitoring/service-monitor.yaml) опрашивает Actuator раз в 10 секунд. [Панель](monitoring/dashboard.json) строит интенсивность по классам, p95 обработки HTTP, число доступных реплик и расход CPU. Окно rate — одна минута. При отсутствии запросов p95 может быть пустым.
 
 ```sh
-kubectl --context tone-lab -n tone get hpa -w
+kubectl --context tone-8192 -n tone get hpa -w
 # Через уже открытый порт Ingress, в другом терминале
 python3 scripts/load.py --workers 12 --seconds 150
-kubectl --context tone-lab -n tone describe hpa tone
+kubectl --context tone-8192 -n tone describe hpa tone
 ```
 
 У пода запрошено 100m CPU, цель HPA — 60% от запроса. Это в среднем 60m на под, а не 60% узла. Диапазон — от трёх до шести реплик. HPA получает ресурсные метрики от Metrics Server независимо от Prometheus. После остановки нагрузки контроллер учитывает 60-секундное окно стабилизации и период обновления метрик.
@@ -74,13 +84,14 @@ docker run --rm -p 127.0.0.1:18080:8080 mephi-tone:1.0
 | HPA | В 05:53:39 UTC готовы три пода, в 05:54:30 — шесть, в 05:58:12 — снова три |
 | Мониторинг | При шести готовых репликах срез Prometheus показал суммарно 4542 запроса/с и серверный p95 около 0,95 мс |
 
-[Исходная выборка HPA](evidence/hpa.csv), [ответы генератора](evidence/load.log), [журнал балансировки](evidence/balance.log), [значения четырёх панелей](evidence/panel-values.json). Основное испытание проведено 6 декабря 2026 года.
+[Исходная выборка HPA](evidence/hpa.csv), [ответы генератора](evidence/load.log), [журнал балансировки](evidence/balance.log), [значения четырёх панелей](evidence/panel-values.json). Нагрузочные данные относятся к профилю `tone-lab` с 3072 МБ на узел, испытанному 6 декабря 2026 года. Профиль `tone-8192` проверен отдельно. [Параметры запуска и фактические ограничения узлов](evidence/infra-8192.txt).
 
 ## Материалы
 
-- [Отчёт, PDF](docs/report.pdf)
+- [Отчёт, PDF](docs/report.pdf) с вложениями `protocols.pdf` и `evidence.zip`.
+- [Приложение А. Полные протоколы испытаний](docs/protocols.pdf) для просмотра в браузере.
 - [Презентация, PDF](docs/slides.pdf)
 - [Снимки, вывод команд и логи испытаний](evidence/)
 - [Манифесты приложения](k8s/) и [конфигурация мониторинга](monitoring/)
 
-Остановка стенда с сохранением профиля — `minikube stop -p tone-lab`.
+Остановка стенда с сохранением профиля — `minikube stop -p tone-8192`.

@@ -1,0 +1,30 @@
+$ kubectl config current-context
+tone-8192
+
+$ kubectl get nodes
+NAME            STATUS   ROLES           AGE   VERSION
+tone-8192       Ready    control-plane   93s   v1.34.0
+tone-8192-m02   Ready    <none>          29s   v1.34.0
+
+$ docker inspect --format '{{.Name}}  memory={{.HostConfig.Memory}}  nanoCPUs={{.HostConfig.NanoCpus}}' tone-8192 tone-8192-m02
+/tone-8192  memory=8589934592  nanoCPUs=4000000000
+/tone-8192-m02  memory=8589934592  nanoCPUs=4000000000
+
+$ for node in tone-8192 tone-8192-m02; do echo "$node"; docker exec "$node" cat /sys/fs/cgroup/memory.max; done
+tone-8192
+8589934592
+tone-8192-m02
+8589934592
+
+$ minikube status -p tone-8192
+tone-8192
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+tone-8192-m02
+type: Worker
+host: Running
+kubelet: Running

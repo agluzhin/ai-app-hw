@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-profile=${PROFILE:-tone-lab}
+profile=${PROFILE:-tone-8192}
 minikube start -p "$profile" --driver=docker --nodes=2 --cpus=4 \
-  --memory="${NODE_MEMORY:-3072mb}" --kubernetes-version=v1.34.0
+  --memory="${NODE_MEMORY:-8192mb}" --kubernetes-version=v1.34.0
 kubectl --context "$profile" -n kube-system rollout status ds/kindnet --timeout=5m
 kubectl --context "$profile" -n kube-system rollout status deploy/coredns --timeout=5m
 minikube -p "$profile" addons enable metrics-server

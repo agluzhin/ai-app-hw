@@ -1,0 +1,37 @@
+$ kubectl config current-context
+tone-8192
+
+$ kubectl -n tone get pods -o wide
+NAME                   READY   STATUS    RESTARTS      AGE   IP            NODE            NOMINATED NODE   READINESS GATES
+tone-996cbbfcc-6s4sq   1/1     Running   0             13h   10.244.0.11   tone-8192       <none>           <none>
+tone-996cbbfcc-mnnvt   1/1     Running   4 (13h ago)   13h   10.244.1.4    tone-8192-m02   <none>           <none>
+tone-996cbbfcc-sshms   1/1     Running   0             13h   10.244.1.7    tone-8192-m02   <none>           <none>
+
+$ kubectl -n tone get deploy,svc,ingress,hpa
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/tone   3/3     3            3           13h
+
+NAME           TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/tone   LoadBalancer   10.98.186.216   <pending>     8080:30282/TCP   13h
+
+NAME                             CLASS   HOSTS        ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/tone   nginx   tone.local             80      7s
+
+NAME                                       REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/tone   Deployment/tone   cpu: 3%/60%   3         6         3          13h
+
+$ curl -fsS -H 'Host: tone.local' 'http://127.0.0.1:18089/api/sentiment?text=hello'
+{"sentiment":"positive"}
+
+$ kubectl -n monitoring get pods
+NAME                                                  READY   STATUS    RESTARTS      AGE
+prometheus-grafana-74cdb4c84-ftnrt                    3/3     Running   3 (13h ago)   13h
+prometheus-kube-prometheus-operator-f4f5f4ff9-48pv9   1/1     Running   2 (13h ago)   13h
+prometheus-kube-state-metrics-c6fbb85d4-66brw         1/1     Running   2 (13h ago)   13h
+prometheus-prometheus-kube-prometheus-prometheus-0    2/2     Running   0             13h
+prometheus-prometheus-node-exporter-6tqjj             1/1     Running   0             13h
+prometheus-prometheus-node-exporter-vhtfz             1/1     Running   0             13h
+
+$ helm list -n monitoring
+NAME      	NAMESPACE 	REVISION	UPDATED                             	STATUS  	CHART                       	APP VERSION
+prometheus	monitoring	1       	2026-12-07 08:17:40.287193 +0300 +03	deployed	kube-prometheus-stack-72.6.2	v0.82.2
